@@ -24,13 +24,20 @@ classifiers = [
 ]
 authors = [{ name = "Szabolcs Antal", email = "antalszabolcs01@gmail.com" }]
 
-[project.optional-dependencies]
+[dependency-groups]
 audit = ["bandit", "pip-audit"]
 build = ["build", "twine"]
 docs = ["mkdocs", "mkdocs-material", "mkdocstrings-python", "mike"]
 lint = ["mypy", "ruff", "pre-commit"]
 test = ["pytest", "pytest-cov"]
-dev = ["thehive4py[audit, lint, test, build, docs]", "nox"]
+dev = [
+    "nox",
+    { include-group = "audit" },
+    { include-group = "build" },
+    { include-group = "docs" },
+    { include-group = "lint" },
+    { include-group = "test" },
+]
 
 [tool.setuptools.packages.find]
 include = ["thehive4py*"]

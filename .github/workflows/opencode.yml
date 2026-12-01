@@ -63,7 +63,7 @@ jobs:
 
       - name: Install dev dependencies
         if: steps.permission.outputs.result == 'true'
-        run: pip install --no-cache-dir -U pip -e '.[dev]'
+        run: pip install --no-cache-dir -e . --group dev
 
       - name: Run OpenCode
         if: steps.permission.outputs.result == 'true'

@@ -12,7 +12,7 @@ jobs:
         with: 
           python-version: 3.14
       - name: Install dependencies
-        run: pip install --no-cache-dir -U pip .['dev']
+        run: pip install --no-cache-dir . --group dev
       - name: Configure git
         run: |
           git fetch origin gh-pages --depth=1

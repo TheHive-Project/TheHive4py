@@ -20,7 +20,7 @@ jobs:
         with: 
           python-version: 3.14
       - name: Install dependencies
-        run: pip install --no-cache-dir -U pip .['dev']
+        run: pip install --no-cache-dir . --group dev
       - name: Upload to PyPI
         run: nox --session=upload
         env:

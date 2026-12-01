@@ -282,13 +282,16 @@ A virtual environment is highly recommended for clean and isolated Python develo
 
 If you are a first time contributor to github projects please make yourself comfortable with the page [contributing to projects](https://docs.github.com/en/get-started/quickstart/contributing-to-projects).
 
-Navigate to the cloned repository's directory and install the package with development extras using pip:
+Navigate to the cloned repository's directory and install the package together with the `dev` dependency group using pip:
     
 ```
-pip install -e .[dev]
+pip install -e . --group dev
 ```
     
-This command installs the package in editable mode (`-e`) and includes additional development dependencies.
+This command installs the package in editable mode (`-e`) and includes the development dependencies defined in the `dev` [dependency group](https://packaging.python.org/en/latest/specifications/dependency-groups/).
+
+> [!NOTE]
+> Installing dependency groups with `--group` requires pip 25.1 or newer.
  
 Now, you have the `thehive4py` package installed in your development environment, ready for contributions.
 
