@@ -8,6 +8,7 @@ from thehive4py.helpers import now_to_ts
 from thehive4py.types.alert import InputAlert, OutputAlert
 from thehive4py.types.alert_status import OutputAlertStatus
 from thehive4py.types.case import InputCase, OutputCase
+from thehive4py.types.case_status import OutputCaseStatus
 from thehive4py.types.case_template import InputCaseTemplate, OutputCaseTemplate
 from thehive4py.types.comment import InputComment, OutputComment
 from thehive4py.types.custom_field import OutputCustomField
@@ -376,6 +377,18 @@ def test_alert_status(thehive_admin: TheHiveApi) -> OutputAlertStatus:
     return thehive_admin.alert_status.create(
         alert_status={
             "value": "my-test-alert-status",
+            "stage": "Closed",
+            "description": "...",
+            "colour": "#52c41a",
+        }
+    )
+
+
+@pytest.fixture
+def test_case_status(thehive_admin: TheHiveApi) -> OutputCaseStatus:
+    return thehive_admin.case_status.create(
+        case_status={
+            "value": "my-test-case-status",
             "stage": "Closed",
             "description": "...",
             "colour": "#52c41a",
