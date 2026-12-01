@@ -14,6 +14,7 @@ from thehive4py.endpoints import (
     TimelineEndpoint,
     UserEndpoint,
 )
+from thehive4py.endpoints.alert_status import AlertStatusEndpoint
 from thehive4py.endpoints.cortex import CortexEndpoint
 from thehive4py.endpoints.custom_field import CustomFieldEndpoint
 from thehive4py.endpoints.describe import DescribeEndpoint
@@ -81,6 +82,7 @@ class TheHiveApi:
         self.profile = ProfileEndpoint(self.session)
 
         # entity endpoints
+        self.alert_status = AlertStatusEndpoint(self.session)
         self.custom_field = CustomFieldEndpoint(self.session)
         self.observable_type = ObservableTypeEndpoint(self.session)
 
