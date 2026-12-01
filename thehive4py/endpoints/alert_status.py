@@ -17,7 +17,6 @@ class AlertStatusEndpoint(EndpointBase):
     def create(self, alert_status: InputAlertStatus) -> OutputAlertStatus:
         """Create a custom alert status.
 
-
         Args:
             alert_status: The body of the alert status.
 
@@ -28,19 +27,19 @@ class AlertStatusEndpoint(EndpointBase):
             "POST", path="/api/v1/alertStatus", json=alert_status
         )
 
-    def get(self, alert_status_id_or_value: str) -> OutputAlertStatus:
-        """Get an alert status by id or value.
+    def get(self, alert_status_id: str) -> OutputAlertStatus:
+        """Get an alert status by id.
 
         Args:
-            alert_status_id_or_value: The id or the value of the alert status.
+            alert_status_id: The id of the alert status.
 
         Returns:
-            The alert status specified by the id or value.
+            The alert status specified by the id.
         """
         query: QueryExpr = [
             {
                 "_name": "getAlertStatus",
-                "idOrName": alert_status_id_or_value,
+                "idOrName": alert_status_id,
             }
         ]
         alert_statuses = self._session.make_request(
@@ -55,14 +54,11 @@ class AlertStatusEndpoint(EndpointBase):
 
         return alert_statuses[0]
 
-    def update(
-        self, alert_status_id_or_value: str, fields: InputUpdateAlertStatus
-    ) -> None:
+    def update(self, alert_status_id: str, fields: InputUpdateAlertStatus) -> None:
         """Update an alert status.
 
-
         Args:
-            alert_status_id_or_value: The id or the value of the alert status.
+            alert_status_id: The id of the alert status.
             fields: The fields of the alert status to update.
 
         Returns:
@@ -70,7 +66,7 @@ class AlertStatusEndpoint(EndpointBase):
         """
         return self._session.make_request(
             "PATCH",
-            path=f"/api/v1/alertStatus/{alert_status_id_or_value}",
+            path=f"/api/v1/alertStatus/{alert_status_id}",
             json=fields,
         )
 

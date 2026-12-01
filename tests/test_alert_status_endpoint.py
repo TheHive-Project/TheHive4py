@@ -15,9 +15,6 @@ class TestAlertStatusEndpoint:
         assert created_alert_status == thehive_admin.alert_status.get(
             created_alert_status["_id"]
         )
-        assert created_alert_status == thehive_admin.alert_status.get(
-            created_alert_status["value"]
-        )
 
     def test_find(
         self, thehive_admin: TheHiveApi, test_alert_status: OutputAlertStatus
@@ -37,7 +34,7 @@ class TestAlertStatusEndpoint:
             "hidden": True,
         }
         thehive_admin.alert_status.update(
-            alert_status_id_or_value=test_alert_status["value"], fields=update_fields
+            alert_status_id=test_alert_status["_id"], fields=update_fields
         )
 
         updated_alert_status = thehive_admin.alert_status.get(test_alert_status["_id"])
@@ -48,7 +45,7 @@ class TestAlertStatusEndpoint:
         self, thehive_admin: TheHiveApi, test_alert_status: OutputAlertStatus
     ):
         thehive_admin.alert_status.update(
-            alert_status_id_or_value=test_alert_status["_id"],
+            alert_status_id=test_alert_status["_id"],
             fields={"colour": None},
         )
 
