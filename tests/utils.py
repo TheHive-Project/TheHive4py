@@ -134,6 +134,9 @@ def _reset_hive_admin_org(hive_url: str, test_config: TestConfig) -> None:
     alert_statuses = client.alert_status.find(
         filters=~Eq("_createdBy", "system@thehive.local")
     )
+    case_statuses = client.case_status.find(
+        filters=~Eq("_createdBy", "system@thehive.local")
+    )
 
     with ThreadPoolExecutor() as executor:
         executor.map(client.user.delete, [user["_id"] for user in users])
@@ -149,6 +152,10 @@ def _reset_hive_admin_org(hive_url: str, test_config: TestConfig) -> None:
         executor.map(
             client.alert_status.delete,
             [alert_status["_id"] for alert_status in alert_statuses],
+        )
+        executor.map(
+            client.case_status.delete,
+            [case_status["_id"] for case_status in case_statuses],
         )
 
 
