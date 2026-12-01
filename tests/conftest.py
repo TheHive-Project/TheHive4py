@@ -6,6 +6,7 @@ from tests.utils import TestConfig, reset_hive_instance, spawn_hive_container
 from thehive4py.client import TheHiveApi
 from thehive4py.helpers import now_to_ts
 from thehive4py.types.alert import InputAlert, OutputAlert
+from thehive4py.types.alert_status import OutputAlertStatus
 from thehive4py.types.case import InputCase, OutputCase
 from thehive4py.types.case_template import InputCaseTemplate, OutputCaseTemplate
 from thehive4py.types.comment import InputComment, OutputComment
@@ -367,4 +368,16 @@ def test_custom_field(thehive_admin: TheHiveApi) -> OutputCustomField:
 def test_observable_type(thehive_admin: TheHiveApi) -> OutputObservableType:
     return thehive_admin.observable_type.create(
         observable_type={"name": "my-observable-type"}
+    )
+
+
+@pytest.fixture
+def test_alert_status(thehive_admin: TheHiveApi) -> OutputAlertStatus:
+    return thehive_admin.alert_status.create(
+        alert_status={
+            "value": "my-test-alert-status",
+            "stage": "Closed",
+            "description": "...",
+            "colour": "#52c41a",
+        }
     )

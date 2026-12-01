@@ -131,6 +131,9 @@ def _reset_hive_admin_org(hive_url: str, test_config: TestConfig) -> None:
         filters=~Eq("_createdBy", "system@thehive.local")
     )
     custom_fields = client.custom_field.list()
+    alert_statuses = client.alert_status.find(
+        filters=~Eq("_createdBy", "system@thehive.local")
+    )
 
     with ThreadPoolExecutor() as executor:
         executor.map(client.user.delete, [user["_id"] for user in users])
@@ -142,6 +145,10 @@ def _reset_hive_admin_org(hive_url: str, test_config: TestConfig) -> None:
         executor.map(
             client.observable_type.delete,
             [observable_type["_id"] for observable_type in observable_types],
+        )
+        executor.map(
+            client.alert_status.delete,
+            [alert_status["_id"] for alert_status in alert_statuses],
         )
 
 
