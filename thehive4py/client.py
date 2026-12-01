@@ -16,6 +16,7 @@ from thehive4py.endpoints import (
 )
 from thehive4py.endpoints.cortex import CortexEndpoint
 from thehive4py.endpoints.custom_field import CustomFieldEndpoint
+from thehive4py.endpoints.describe import DescribeEndpoint
 from thehive4py.endpoints.misp import MISPEndpoint
 from thehive4py.endpoints.observable_type import ObservableTypeEndpoint
 from thehive4py.endpoints.page_template import PageTemplateEndpoint
@@ -88,6 +89,7 @@ class TheHiveApi:
         self.misp = MISPEndpoint(self.session)
 
         # standard endpoints
+        self.describe = DescribeEndpoint(self.session)
         self.query = QueryEndpoint(self.session)
 
     @property
