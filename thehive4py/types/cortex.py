@@ -60,7 +60,8 @@ class OutputResponderAction(TypedDict):
     startDate: int
     endDate: NotRequired[int]
     operations: str
-    report: Dict[str, Any]
+    report: str
+    extraData: dict
 
 
 class InputResponderAction(TypedDict):
