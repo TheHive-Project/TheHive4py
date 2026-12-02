@@ -5,10 +5,30 @@
     display: none
   }
 </style>
-## Unreleased
+## 2.2.0 (2026-12-02)
 
+### Added
+* [#564](https://github.com/TheHive-Project/TheHive4py/issues/564) - Add describe endpoint by [@Kamforka](https://github.com/Kamforka) in [#571](https://github.com/TheHive-Project/TheHive4py/pull/571)
+* [#565](https://github.com/TheHive-Project/TheHive4py/issues/565) - Add alert status endpoint by [@Kamforka](https://github.com/Kamforka) in [#570](https://github.com/TheHive-Project/TheHive4py/pull/570)
+* [#566](https://github.com/TheHive-Project/TheHive4py/issues/566) - Add case status endpoint by [@Kamforka](https://github.com/Kamforka) in [#573](https://github.com/TheHive-Project/TheHive4py/pull/573)
+* [#574](https://github.com/TheHive-Project/TheHive4py/issues/574) - Add support for Python 3.15 by [@Kamforka](https://github.com/Kamforka) in [#578](https://github.com/TheHive-Project/TheHive4py/pull/578)
+* [#582](https://github.com/TheHive-Project/TheHive4py/issues/582) - Add cortex.get_responder_action method by [@Kamforka](https://github.com/Kamforka) in [#584](https://github.com/TheHive-Project/TheHive4py/pull/584)
+### Changed
+* [#559](https://github.com/TheHive-Project/TheHive4py/issues/559) - Allow custom case statuses by [@Kamforka](https://github.com/Kamforka)  in [#560](https://github.com/TheHive-Project/TheHive4py/pull/560)
+* [#539](https://github.com/TheHive-Project/TheHive4py/issues/539) - Switch from optional dependencies to dependency groups by [@Kamforka](https://github.com/Kamforka) in [#575](https://github.com/TheHive-Project/TheHive4py/pull/575)
 ### Deprecated
-* [#559](https://github.com/TheHive-Project/TheHive4py/issues/559) - Deprecate `CaseStatus` and `CaseStatusValue` in favor of plain strings as case statuses are configurable by [@Kamforka](https://github.com/Kamforka). Both names are planned for removal in a future release.
+* [#559](https://github.com/TheHive-Project/TheHive4py/issues/559) - Deprecate CaseStatus and CaseStatusValue in favour of plain strings by [@Kamforka](https://github.com/Kamforka) in [#560](https://github.com/TheHive-Project/TheHive4py/pull/560)
+* [#562](https://github.com/TheHive-Project/TheHive4py/issues/562) - Deprecate Python 3.10 due to end of life by [@Kamforka](https://github.com/Kamforka) in [#563](https://github.com/TheHive-Project/TheHive4py/pull/563)
+### Fixed
+* [#544](https://github.com/TheHive-Project/TheHive4py/issues/544) - Pin ruff rule selection to legacy defaults by [@Kamforka](https://github.com/Kamforka) in [#545](https://github.com/TheHive-Project/TheHive4py/pull/545)
+* [#581](https://github.com/TheHive-Project/TheHive4py/issues/581) - Fix cortex.OutputResponderAction type hint by [@Kamforka](https://github.com/Kamforka) in [#585](https://github.com/TheHive-Project/TheHive4py/pull/585)
+### Other
+* [#542](https://github.com/TheHive-Project/TheHive4py/issues/542) - Introduce experimental OpenCode agent workflow for agent-ready issues by [@Kamforka](https://github.com/Kamforka) in [#543](https://github.com/TheHive-Project/TheHive4py/pull/543)
+* [#551](https://github.com/TheHive-Project/TheHive4py/issues/551) - Add integration test upgrade issue template and expose THEHIVE_VERSION in conftest by [@Kamforka](https://github.com/Kamforka) in [#552](https://github.com/TheHive-Project/TheHive4py/pull/552)
+* [#551](https://github.com/TheHive-Project/TheHive4py/issues/551) - Add Python version deprecation issue template by [@Kamforka](https://github.com/Kamforka) in [#561](https://github.com/TheHive-Project/TheHive4py/pull/561)
+* [#569](https://github.com/TheHive-Project/TheHive4py/issues/569) - Use TheHive 5.8.2 in integration tests by [@Kamforka](https://github.com/Kamforka) in [#572](https://github.com/TheHive-Project/TheHive4py/pull/572)
+
+**Full Changelog**: [2.1.0...2.2.0](https://github.com/TheHive-Project/TheHive4py/compare/2.1.0...2.2.0)
 
 ## 2.1.0 (2026-06-12)
 
