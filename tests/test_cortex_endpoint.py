@@ -1,6 +1,9 @@
 from typing import List
 
+import pytest
+
 from thehive4py.client import TheHiveApi
+from thehive4py.errors import TheHiveError
 from thehive4py.query.filters import Id
 from thehive4py.types.case import OutputCase
 from thehive4py.types.observable import OutputObservable
@@ -58,6 +61,10 @@ class TestCortexEndpoint:
         assert len(created_analyzer_jobs) == 2
         for job in created_analyzer_jobs:
             assert job["_type"] == "case_artifact_job"
+
+    def test_get_responder_action_not_found(self, thehive: TheHiveApi):
+        with pytest.raises(TheHiveError, match="404"):
+            thehive.cortex.get_responder_action(action_id="~999999999")
 
     def test_list_analyzers(self, thehive: TheHiveApi):
         analyzers = thehive.cortex.list_analyzers()

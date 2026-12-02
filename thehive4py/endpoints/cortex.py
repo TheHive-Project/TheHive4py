@@ -1,6 +1,7 @@
 from typing import List, Optional
 
 from thehive4py.endpoints._base import EndpointBase
+from thehive4py.errors import TheHiveError
 from thehive4py.query import QueryExpr
 from thehive4py.query.filters import FilterExpr
 from thehive4py.query.page import Paginate
@@ -56,6 +57,25 @@ class CortexEndpoint(EndpointBase):
         return self._session.make_request(
             "POST", path="/api/connector/cortex/action", json=action
         )
+
+    def get_responder_action(self, action_id: str) -> OutputResponderAction:
+        """Get a responder action by id.
+
+        Args:
+            action_id: The id of the responder action to get.
+        Returns:
+            The responder action specified by the id.
+        """
+        actions = self._session.make_request(
+            "POST",
+            path="/api/v1/query",
+            params={"name": "responder-action"},
+            json={"query": [{"_name": "getAction", "idOrName": action_id}]},
+        )
+        try:
+            return actions[0]
+        except IndexError:
+            raise TheHiveError("404 - Responder Action Not Found")
 
     def list_analyzers(self, range: Optional[str] = None) -> List[OutputAnalyzer]:
         """List all analyzers.
