@@ -64,7 +64,32 @@ class TheHiveApi:
             max_retries=max_retries,
         )
         self.session_organisation = organisation
+        self._init_endpoints()
 
+    @classmethod
+    def _from_session(cls, session: TheHiveSession) -> "TheHiveApi":
+        """Create a client around an already configured session."""
+        client = cls.__new__(cls)
+        client.session = session
+        client._init_endpoints()
+        return client
+
+    def with_organisation(self, organisation: str) -> "TheHiveApi":
+        """Return a new client bound to `organisation`.
+
+        The new client inherits the settings of this client and shares its connection
+        pool. This client is not modified, so the returned client is safe to use from
+        other threads (e.g. in a `ThreadPoolExecutor`) without switching the
+        organisation of a shared session. Closing the returned client does not close
+        the connection pool, which is owned by the original client.
+
+        Parameters:
+            organisation: TheHive organisation to bind the new client to.
+        """
+        session = self.session.clone(headers={"X-Organisation": organisation})
+        return TheHiveApi._from_session(session)
+
+    def _init_endpoints(self):
         # case management endpoints
         self.alert = AlertEndpoint(self.session)
         self.case = CaseEndpoint(self.session)

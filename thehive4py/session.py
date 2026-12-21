@@ -60,6 +60,26 @@ class TheHiveSession(requests.Session):
                 "Either apikey or the username/password combination must be provided!"
             )
 
+    def clone(self, headers: Optional[dict] = None) -> "TheHiveSession":
+        """Return a new session with the same settings and shared adapters."""
+        new = TheHiveSession.__new__(TheHiveSession)
+        requests.Session.__init__(new)
+        new.hive_url = self.hive_url
+        new.verify = self.verify
+        new.cert = self.cert
+        new.proxies = {**self.proxies}
+        new.trust_env = self.trust_env
+        new.headers.update({**self.headers, **(headers or {})})
+        for prefix, adapter in self.adapters.items():
+            new.mount(prefix, adapter)
+        new._owns_adapters = False
+        return new
+
+    def close(self):
+        """Close the session, unless its adapters are shared with another session."""
+        if getattr(self, "_owns_adapters", True):
+            super().close()
+
     def _set_retries(self, max_retries: RetryValue):
         """Configure the session to retry."""
         retry_adapter = requests.adapters.HTTPAdapter(max_retries=max_retries)
