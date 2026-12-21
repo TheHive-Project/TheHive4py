@@ -43,6 +43,14 @@ In this example we will instantiate a client without explicitly specifying an or
 !!! warning
     The [session_organisation][thehive4py.client.TheHiveApi.session_organisation] property is not thread-safe and it's almost always better to instantiate more clients if one wants to work with multiple organisations in parallel.
 
+### Work with multiple organisations in parallel
+
+The [with_organisation][thehive4py.client.TheHiveApi.with_organisation] method returns a new client bound to an organisation. It inherits the settings of the original client, shares its connection pool and leaves it unmodified, so it is safe to use with a `ThreadPoolExecutor`. Closing a copy does not close the shared connection pool:
+
+```python
+--8<-- "examples/client/org_with_organisation.py"
+```
+
 
 ## SSL Verification
 
